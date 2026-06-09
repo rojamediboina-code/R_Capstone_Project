@@ -1,0 +1,64 @@
+flowchart LR
+    U[Developer User] --> FE[Frontend Next.js 15]
+    FE -->|POST /api/analyze| APIA[FastAPI API Layer]
+    FE -->|POST /api/generate-tests| APIB[FastAPI API Layer]
+
+    APIA --> ORCH[Orchestrator Agent]
+    APIB --> ORCH
+
+    ORCH --> CA[Code Analysis Agent]
+    CA -->|CodeAnalysis schema| SV1[Schema Validation]
+
+    ORCH --> TCG[Test Case Generator Agent]
+    TCG -->|TestCaseGeneration schema| SV2[Schema Validation]
+
+    ORCH --> TW[Test Writer Agent]
+    TW -->|Generated test file| SV3[Schema Validation]
+
+    ORCH --> AA[Assertion Agent]
+    AA -->|Final test file| SV4[Schema Validation]
+
+    SV1 --> ORCH
+    SV2 --> ORCH
+    SV3 --> ORCH
+    SV4 --> ORCH
+
+    ORCH --> RES[GenerationResult]
+    RES --> FE
+    FE --> DL[Download Test File]
+
+    subgraph AI
+        PS[Prompt Service]
+        LLM[OpenAI Model]
+    end
+
+    CA --> PS
+    TCG --> PS
+    TW --> PS
+    AA --> PS
+    PS --> LLM
+
+    subgraph Security
+        INVAL[Input Validation]
+        SAN[Prompt Sanitization]
+        LIMIT[Code Size Limits]
+        NOEXEC[No Code Execution]
+    end
+
+    APIA --> INVAL
+    APIB --> INVAL
+    INVAL --> SAN
+    SAN --> LIMIT
+    LIMIT --> NOEXEC
+
+    subgraph Observability
+        RID[Request ID]
+        LOG[Structured Logging]
+        MET[Duration Metrics]
+        ERR[Error Tracking]
+    end
+
+    ORCH --> RID
+    ORCH --> LOG
+    ORCH --> MET
+    ORCH --> ERR

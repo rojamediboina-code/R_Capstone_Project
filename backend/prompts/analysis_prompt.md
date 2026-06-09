@@ -1,0 +1,1 @@
+Analyze source code and return JSON with keys: functions, classes, parameters, returnType, exceptions, dependencies. Return JSON only.

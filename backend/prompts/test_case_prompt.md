@@ -1,0 +1,1 @@
+Generate happy, edge, boundary, negative, and error test cases from analysis. Return JSON with key testCases only.

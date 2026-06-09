@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0e1a24;
+  --sand: #f5f1e8;
+  --ember: #d95d39;
+  --moss: #4a7c59;
+  --sky: #8cbed6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-heading), sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(140, 190, 214, 0.35), transparent 35%),
+    radial-gradient(circle at 80% 0%, rgba(217, 93, 57, 0.22), transparent 30%),
+    linear-gradient(130deg, #fbf8f1 0%, #edf4ef 50%, #f9f2e4 100%);
+}
+
+pre,
+code,
+textarea {
+  font-family: var(--font-mono), monospace;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(14, 26, 36, 0.12);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+select,
+input,
+textarea {
+  color: var(--ink);
+}
